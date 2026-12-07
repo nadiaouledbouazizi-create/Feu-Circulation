@@ -3,6 +3,13 @@
 Simulation d'un carrefour avec feux de circulation (voitures et piétons) et mode nuit en langage C.
 
 ## Fonctionnalités
+
 - Transitions d'états : `VERT` -> `ORANGE` -> `ROUGE` -> `VERT`
 - Bouton piéton pour autoriser la traversée lors de l'état `ROUGE`
-- Activation / désactivation du mode nuit (`NUIT`)
+- Activation / désactivation du mode nuit (`NUIT`) avec gestion de priorité
+
+## Compilation et exécution
+
+```bash
+gcc -Wall -Wextra feux_circulation.c -o feux_circulation
+./feux_circulation
