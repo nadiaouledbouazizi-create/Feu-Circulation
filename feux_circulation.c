@@ -8,6 +8,12 @@ typedef enum {
     NUIT
 } EtatFeu;
 
+void vider_buffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}
+
 void afficher_etat(EtatFeu etat, int pieton_demande) {
     printf("\n--- ETAT DU CARREFOUR ---\n");
     if (etat == VERT) {
@@ -19,13 +25,13 @@ void afficher_etat(EtatFeu etat, int pieton_demande) {
     } else if (etat == ROUGE) {
         printf("Voitures : ROUGE (Arret obligatoire)\n");
         if (pieton_demande) {
-            printf("Pietons  : VERT (Traversee autorisee !)\n");
+            printf("Pietons  : VERT (Traversee en cours - priorite pieton)\n");
         } else {
-            printf("Pietons  : ROUGE\n");
+            printf("Pietons  : ROUGE (Attendre)\n");
         }
     } else if (etat == NUIT) {
         printf("MODE NUIT : Feu ORANGE clignotant (Prudence)\n");
-        printf("Pietons  : ROUGE clignotant\n");
+        printf("Pietons   : ROUGE clignotant\n");
     }
 }
 
@@ -58,7 +64,7 @@ int main(void) {
         printf("Votre choix : ");
 
         if (scanf("%d", &choix) != 1) {
-            while (getchar() != '\n');
+            vider_buffer();
             printf("Choix invalide.\n");
             continue;
         }
@@ -72,8 +78,12 @@ int main(void) {
             etat_actuel = transition_suivante(etat_actuel, &pieton_demande);
             afficher_etat(etat_actuel, pieton_demande);
         } else if (choix == 3) {
-            pieton_demande = 1;
-            printf("Bouton pieton active ! Priorite pieton au prochain ROUGE.\n");
+            if (etat_actuel == NUIT) {
+                printf("Mode nuit actif : bouton pieton inactif.\n");
+            } else {
+                pieton_demande = 1;
+                printf("Bouton pieton active ! Priorite pieton au prochain ROUGE.\n");
+            }
         } else if (choix == 4) {
             if (etat_actuel == NUIT) {
                 etat_actuel = VERT;
@@ -83,7 +93,6 @@ int main(void) {
                 pieton_demande = 0;
                 printf("Mode nuit active.\n");
             }
-            afficher_etat(etat_actuel, pieton_demande);
         } else {
             printf("Choix invalide, reessayez.\n");
         }
